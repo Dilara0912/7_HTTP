@@ -1,11 +1,19 @@
-// TODO: write code here
+//Точка входа
 
-// comment this to pass build
-const unusedVariable = "variable";
+import HelpDesk from "./HelpDesk";
+import TicketService from "./TicketService";
 
-// for demonstration purpose only
-export default function demo(value) {
-  return `Demo: ${value}`;
-}
+// Ждем, когда загрузится DOM
+document.addEventListener("DOMContentLoaded", () => {
+  // Находим корневой элемент
+  const root = document.getElementById("root");
 
-console.log("app.js included");
+  // Создаем сервис для работы с сервером
+  const ticketService = new TicketService();
+
+  // Создаем приложение
+  const app = new HelpDesk(root, ticketService);
+
+  // Запускаем приложение
+  app.init();
+});
